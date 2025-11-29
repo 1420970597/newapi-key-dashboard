@@ -1,0 +1,15 @@
+.git
+.gitignore
+.env
+README.md
+logs/
+data/
+node_modules/
+frontend/node_modules/
+frontend/dist/
+*.log
+.DS_Store
+tmp/
+temp/
+.vscode/
+.idea/
