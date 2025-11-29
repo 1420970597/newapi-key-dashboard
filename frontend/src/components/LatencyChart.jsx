@@ -105,22 +105,56 @@ const LatencyChart = ({ groupName }) => {
         min: tenMinutesAgo.getTime(),
         max: now.getTime(),
         nice: false,
+        title: {
+          visible: true,
+          text: '时间',
+          style: {
+            fontSize: 13,
+            fill: 'var(--semi-color-text-1)',
+            fontWeight: 500
+          }
+        },
         label: {
           formatMethod: (val) => dayjs(val).format('HH:mm:ss'),
           style: {
             fontSize: 12,
             fill: 'var(--semi-color-text-2)'
           }
+        },
+        grid: {
+          visible: true,
+          style: {
+            stroke: 'var(--semi-color-border)',
+            lineWidth: 1,
+            lineDash: [4, 4]
+          }
         }
       },
       {
         orient: 'left',
         type: 'linear',
+        title: {
+          visible: true,
+          text: '延迟 (秒)',
+          style: {
+            fontSize: 13,
+            fill: 'var(--semi-color-text-1)',
+            fontWeight: 500
+          }
+        },
         label: {
           formatMethod: (val) => val.toFixed(2) + 's',
           style: {
             fontSize: 12,
             fill: 'var(--semi-color-text-2)'
+          }
+        },
+        grid: {
+          visible: true,
+          style: {
+            stroke: 'var(--semi-color-border)',
+            lineWidth: 1,
+            lineDash: [4, 4]
           }
         }
       }
