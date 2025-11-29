@@ -31,7 +31,7 @@ const LatencyChart = ({ groupName }) => {
 
   const loadTimeSeries = async () => {
     try {
-      const data = await fetchTimeSeries(groupName, 1);
+      const data = await fetchTimeSeries(groupName, 10);
 
       if (!data || !data.points || data.points.length === 0) {
         setChartData([]);
@@ -51,7 +51,7 @@ const LatencyChart = ({ groupName }) => {
           allModels.add(modelName);
           flatData.push({
             model: modelName,
-            time: point.timestamp,
+            time: new Date(point.timestamp).getTime(), // 转换为时间戳数值
             latency: latency, // 已经是秒
           });
         });
@@ -73,6 +73,10 @@ const LatencyChart = ({ groupName }) => {
       setLoading(false);
     }
   };
+
+  // 计算X轴范围：固定显示10分钟
+  const now = new Date();
+  const tenMinutesAgo = new Date(now.getTime() - 10 * 60 * 1000);
 
   const spec = {
     type: 'line',
@@ -98,6 +102,9 @@ const LatencyChart = ({ groupName }) => {
       {
         orient: 'bottom',
         type: 'time',
+        min: tenMinutesAgo.getTime(),
+        max: now.getTime(),
+        nice: false,
         label: {
           formatMethod: (val) => dayjs(val).format('HH:mm:ss'),
           style: {
@@ -190,7 +197,7 @@ const LatencyChart = ({ groupName }) => {
       bodyStyle={{ padding: '24px' }}
     >
       <Title heading={5} style={{ marginBottom: '20px', fontSize: '18px' }}>
-        模型延迟分布（最近1分钟）
+        模型延迟分布（最近10分钟）
       </Title>
 
       {loading ? (
